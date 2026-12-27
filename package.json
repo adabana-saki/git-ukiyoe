@@ -1,0 +1,10 @@
+{
+  "name": "git-ukiyoe",
+  "version": "1.0.0",
+  "description": "A woodblock print of your year of commits. The weeks are a mountain range, and the rests are mist",
+  "type": "module",
+  "scripts": { "test": "node --test test/*.test.mjs", "gallery": "node scripts/gallery.mjs" },
+  "engines": { "node": ">=20" },
+  "keywords": ["github-profile", "profile-readme", "github-action", "ukiyo-e", "generative-art", "svg", "contribution-graph"],
+  "license": "MIT"
+}

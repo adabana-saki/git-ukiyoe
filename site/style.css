@@ -1,0 +1,29 @@
+:root{--bg:#e9dcbd;--ink:#1f1a14;--sub:#6b5c45;--gold:#b83a24;--line:#c9b890;--jp:"Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;color-scheme:light}
+*{box-sizing:border-box}html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:400 18px/1.65 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,var(--jp);background:radial-gradient(1200px 600px at 30% -10%,#f6ecd4,transparent 70%) no-repeat}
+.bar,main,footer{max-width:1040px;margin:0 auto;padding-inline:24px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-block:18px}
+.mark{color:var(--gold);text-decoration:none;font-weight:700;letter-spacing:.04em}
+nav{display:flex;gap:12px;align-items:center}nav a,nav button{font:inherit;font-size:15px;color:var(--ink);background:none;border:1px solid var(--line);border-radius:6px;padding:8px 14px;text-decoration:none;cursor:pointer}nav a:hover,nav button:hover{border-color:var(--gold)}
+h1{font-size:clamp(34px,6vw,58px);line-height:1.12;margin:42px 0 14px;font-weight:700;letter-spacing:-.01em}
+h2{font-size:26px;margin:64px 0 16px;color:var(--gold);font-weight:700}
+.lead{font-size:20px;color:#4a3f30;max-width:42em;margin:0 0 26px}
+label[for=user]{display:block;font-size:14px;color:var(--sub);margin-bottom:6px;letter-spacing:.06em;text-transform:uppercase}
+.field{display:flex;align-items:center;max-width:620px;border:1px solid var(--line);border-radius:8px;background:#f6ecd4;padding-left:14px}
+.field:focus-within{border-color:var(--gold)}.field span{color:var(--sub);font-size:17px;white-space:nowrap}
+.field input{flex:1;min-width:0;font:inherit;color:var(--ink);background:none;border:0;outline:0;padding:14px 8px 14px 2px}
+form button,.btn{font:700 16px/1 inherit;font-family:inherit;color:#f6ecd4;background:#1f3a5f;border:0;border-radius:6px;padding:15px 22px;margin:4px;cursor:pointer;text-decoration:none;display:inline-block;text-align:center}
+form button:hover,.btn:hover{filter:brightness(1.08)}form button:disabled{opacity:.6;cursor:wait}
+.btn.quiet{background:none;color:var(--ink);border:1px solid var(--line)}.btn.quiet:hover{border-color:var(--gold)}
+:is(a,button,input,select):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+#note{min-height:1.6em;color:var(--gold);margin:10px 0}
+figure{margin:8px 0 0}#stage{display:block;width:100%;height:auto;border-radius:12px;box-shadow:0 24px 60px #3a2a1e55}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0 0}.pick{color:var(--sub);font-size:16px;margin-left:6px}select{font:inherit;color:var(--ink);background:#f6ecd4;border:1px solid var(--line);border-radius:6px;padding:6px 8px}
+dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:22px 40px;margin:0}dt{font-weight:700;margin-bottom:4px}dd{margin:0;color:#4a3f30}
+ol{list-style:none;padding:0;margin:0;counter-reset:n}li{counter-increment:n;display:flex;gap:18px;align-items:flex-start;justify-content:space-between;border-top:1px solid var(--line);padding:20px 0}li>div{min-width:0;flex:1}li b::before{content:counter(n) ". ";color:var(--gold)}li p{margin:4px 0 0;color:#4a3f30}li .btn{flex:0 0 auto;min-width:150px}
+pre{margin:10px 0 0;padding:13px 15px;background:#f6ecd4;border:1px solid var(--line);border-radius:6px;overflow-x:auto;font:400 14px/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-all}
+#shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,460px),1fr));gap:18px}#shelf img{display:block;width:100%;height:auto;border-radius:10px}
+footer{color:var(--sub);font-size:14.5px;padding-block:56px 40px}
+html[lang=ja] body{font-family:var(--jp);line-break:strict}html[lang=ja] :is(h1,h2){word-break:auto-phrase}
+@media(max-width:640px){body{font-size:17px}.bar,main,footer{padding-inline:16px}h1{margin-top:22px}.field{flex-wrap:wrap;padding:6px 10px}.field input{flex-basis:60%}form button{width:100%;margin:6px 0 4px}li{flex-direction:column;align-items:stretch}li .btn{width:100%;margin-inline:0}.pick{margin-left:0;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto}}

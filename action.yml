@@ -1,0 +1,26 @@
+name: git-ukiyoe
+description: A woodblock print of your year of commits. The weeks are a mountain range, and the rests are mist
+author: adabana-saki
+branding: { icon: sunrise, color: red }
+inputs:
+  user: { description: GitHub login to draw, default: '${{ github.repository_owner }}' }
+  name: { description: The name written under the print. Defaults to the login, default: '' }
+  lang: { description: 'en or ja', default: en }
+  timezone: { description: 'Where you live, such as Asia/Tokyo. It decides the sky', default: UTC }
+  sky: { description: 'dawn, day, dusk or night. By default it comes from the hour you work most', default: '' }
+  mist: { description: 'How many quiet days in a row bring mist, from 7 to 90', default: '14' }
+  branch: { description: Branch the picture is pushed to. It holds only the picture and is replaced on every run. Leave empty to keep the file in the job, default: ukiyoe }
+  out: { description: Folder the picture is written to inside the job, default: ukiyoe-dist }
+  token: { description: Token used to read public contributions and push the branch, default: '${{ github.token }}' }
+runs:
+  using: composite
+  steps:
+    - name: Carve the print
+      shell: bash
+      env: { GITHUB_TOKEN: '${{ inputs.token }}', UKIYOE_USER: '${{ inputs.user }}', UKIYOE_NAME: '${{ inputs.name }}', UKIYOE_LANG: '${{ inputs.lang }}', UKIYOE_TIMEZONE: '${{ inputs.timezone }}', UKIYOE_SKY: '${{ inputs.sky }}', UKIYOE_MIST: '${{ inputs.mist }}', UKIYOE_OUT: '${{ inputs.out }}', ACTION_DIR: '${{ github.action_path }}' }
+      run: node "$ACTION_DIR/src/cli.mjs"
+    - name: Push it to its own branch
+      if: inputs.branch != ''
+      shell: bash
+      env: { TOKEN: '${{ inputs.token }}', BRANCH: '${{ inputs.branch }}', OUT: '${{ inputs.out }}', DEFAULT_BRANCH: '${{ github.event.repository.default_branch }}', ACTION_DIR: '${{ github.action_path }}' }
+      run: bash "$ACTION_DIR/scripts/publish.sh"
